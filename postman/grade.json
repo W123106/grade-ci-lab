@@ -1,0 +1,148 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Grade API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "01 Health",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"status is ok\", function () {",
+							"    pm.response.to.have.status(200);",
+							"    pm.expect(pm.response.json().status).to.eql(\"ok\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": ["{{baseUrl}}"],
+					"path": ["health"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "02 Score 59",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"59 is failing\", function () {",
+							"    pm.expect(pm.response.json()).to.deep.equal({ score: 59, passed: false });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"score\": 59\n}"},
+				"url": {
+					"raw": "{{baseUrl}}/api/grade",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "grade"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "03 Score 60",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"60 is passing\", function () {",
+							"    pm.expect(pm.response.json()).to.deep.equal({ score: 60, passed: true });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"score\": 60\n}"},
+				"url": {
+					"raw": "{{baseUrl}}/api/grade",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "grade"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "04 Score 101",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+							"pm.test(\"INVALID_SCORE error\", function () {",
+							"    pm.expect(pm.response.json().error).to.eql(\"INVALID_SCORE\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"score\": 101\n}"},
+				"url": {
+					"raw": "{{baseUrl}}/api/grade",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "grade"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "05 Score 100",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"100 is passing\", function () {",
+							"    pm.expect(pm.response.json()).to.deep.equal({ score: 100, passed: true });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"score\": 100\n}"},
+				"url": {
+					"raw": "{{baseUrl}}/api/grade",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "grade"]
+				}
+			},
+			"response": []
+		}
+	]
+}
